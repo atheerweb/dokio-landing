@@ -37,17 +37,19 @@ const items = computed(() => [
         <li
           v-for="(item, index) in items"
           :key="item.title"
-          v-reveal="index * 110"
-          class="glass-soft sheen overflow-hidden rounded-3xl p-6"
+          v-reveal.scale="index * 110"
+          class="group glass-soft sheen hover-lift overflow-hidden rounded-3xl p-6"
         >
-          <UIcon
-            :name="item.icon"
-            class="size-6 text-dokio-100"
-          />
-          <h3 class="mt-4 text-lg font-semibold">
+          <span class="icon-play inline-flex rounded-xl bg-gradient-to-br from-dokio-100 to-dokio-50 p-2 text-dokio-600 ring-1 ring-white/70 ring-inset">
+            <UIcon
+              :name="item.icon"
+              class="size-6"
+            />
+          </span>
+          <h3 class="mt-4 text-lg font-semibold text-[var(--ink)]">
             {{ item.title }}
           </h3>
-          <p class="mt-2 text-sm leading-relaxed text-white/75">
+          <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
             {{ item.description }}
           </p>
         </li>

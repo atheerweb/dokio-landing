@@ -8,7 +8,7 @@
 
 <template>
   <span
-    class="relative inline-flex shrink-0 overflow-hidden rounded-[28%] ring-1 ring-white/25 shadow-[0_8px_24px_-6px_rgb(0_10_44_/_0.6)]"
+    class="relative inline-flex shrink-0 overflow-hidden rounded-[28%] ring-1 ring-dokio-100 shadow-[0_8px_24px_-8px_rgb(1_54_167_/_0.35)]"
     aria-hidden="true"
   >
     <img
@@ -16,6 +16,6 @@
       alt=""
       class="size-full object-cover"
     >
-    <span class="pointer-events-none absolute inset-0 bg-gradient-to-br rtl:bg-gradient-to-bl from-white/30 via-transparent to-transparent" />
+    <span class="pointer-events-none absolute inset-0 bg-gradient-to-br rtl:bg-gradient-to-bl from-white/25 via-transparent to-transparent" />
   </span>
 </template>

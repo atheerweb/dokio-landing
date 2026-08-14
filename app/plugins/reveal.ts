@@ -1,9 +1,10 @@
 /**
  * `v-reveal` fades an element up when it scrolls into view.
  * Pass a number to stagger it: `v-reveal="120"` delays by 120ms.
+ * Use the `scale` modifier for fade + slight scale: `v-reveal.scale="80"`.
  *
  * Directive hooks below run only on the client, so the observer is never
- * constructed during SSR. Elements carry the `reveal` class from their
+ * constructed during SSR. Elements carry the reveal class from their
  * template, which keeps them hidden in the server-rendered HTML.
  */
 export default defineNuxtPlugin((nuxtApp) => {
@@ -21,8 +22,8 @@ export default defineNuxtPlugin((nuxtApp) => {
           observer?.unobserve(entry.target)
         }
       }, {
-        rootMargin: '0px 0px -10% 0px',
-        threshold: 0.1
+        rootMargin: '0px 0px -8% 0px',
+        threshold: 0.12
       })
     }
 
@@ -32,6 +33,9 @@ export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.directive<HTMLElement, number | undefined>('reveal', {
     mounted(el, binding) {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const useScale = Boolean(binding.modifiers.scale)
+
+      el.classList.add(useScale ? 'reveal-scale' : 'reveal')
 
       if (reduced) {
         el.classList.add('reveal-visible')

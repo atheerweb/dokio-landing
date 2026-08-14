@@ -13,7 +13,7 @@ const headerUi = computed(() => ({
   root: [
     'sticky top-0 z-50 transition-[background-color,backdrop-filter,border-color,box-shadow] duration-300',
     scrolled.value
-      ? 'bg-dokio-950/70 backdrop-blur-xl backdrop-saturate-150 border-b border-white/12 shadow-[inset_0_1px_0_rgb(255_255_255_/_0.14)]'
+      ? 'bg-white/80 backdrop-blur-xl backdrop-saturate-150 border-b border-dokio-100 shadow-[0_8px_24px_-16px_rgb(15_27_51_/_0.18)]'
       : 'bg-transparent backdrop-blur-none border-b border-transparent shadow-none'
   ].join(' '),
   container: 'max-w-6xl',
@@ -69,7 +69,7 @@ onBeforeUnmount(() => {
         class="flex min-w-0 items-center gap-2.5"
       >
         <AppLogo class="size-9" />
-        <span class="text-base font-semibold tracking-tight">
+        <span class="text-base font-semibold tracking-tight text-[var(--ink)]">
           {{ t('brand') }}
         </span>
       </NuxtLink>
@@ -80,8 +80,8 @@ onBeforeUnmount(() => {
         v-for="item in navItems"
         :key="item.id"
         :href="`#${item.id}`"
-        class="rounded-full px-3 py-1.5 text-sm transition-colors"
-        :class="activeSection === item.id ? 'bg-white/12 text-white' : 'text-white/70 hover:bg-white/8 hover:text-white'"
+        class="rounded-full px-3 py-1.5 text-sm font-medium transition-colors"
+        :class="activeSection === item.id ? 'bg-dokio-50 text-dokio-700' : 'text-[var(--ink-muted)] hover:bg-dokio-50/70 hover:text-[var(--ink)]'"
         @click.prevent="goToSection(item.id)"
       >
         {{ item.label }}
@@ -103,7 +103,7 @@ onBeforeUnmount(() => {
           :key="item.id"
           :href="`#${item.id}`"
           class="rounded-xl px-3 py-2.5 text-base transition-colors"
-          :class="activeSection === item.id ? 'bg-white/12 text-white' : 'text-white/80 hover:bg-white/8 hover:text-white'"
+          :class="activeSection === item.id ? 'bg-dokio-50 text-dokio-700' : 'text-[var(--ink-muted)] hover:bg-dokio-50/70 hover:text-[var(--ink)]'"
           @click.prevent="goToSection(item.id)"
         >
           {{ item.label }}

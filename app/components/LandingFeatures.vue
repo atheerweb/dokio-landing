@@ -50,26 +50,26 @@ const items = computed(() => [
         <li
           v-for="(item, index) in items"
           :key="item.title"
-          v-reveal="index * 90"
-          class="glass-card sheen hover-lift overflow-hidden rounded-3xl p-6 sm:p-7"
+          v-reveal.scale="index * 80"
+          class="group glass-card sheen hover-lift overflow-hidden rounded-3xl p-6 sm:p-7"
           :class="item.span"
         >
-          <span class="glass-chip grid size-12 place-items-center rounded-2xl">
+          <span class="icon-play grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-dokio-100 to-dokio-50 text-dokio-700 ring-1 ring-white/70 ring-inset">
             <UIcon
               :name="item.icon"
-              class="size-5 text-white"
+              class="size-5"
             />
           </span>
 
           <h3
-            class="mt-5 font-semibold"
+            class="mt-5 font-semibold text-[var(--ink)]"
             :class="item.featured ? 'text-xl' : 'text-lg'"
           >
             {{ item.title }}
           </h3>
 
           <p
-            class="mt-2 leading-relaxed text-white/80"
+            class="mt-2 leading-relaxed text-[var(--ink-muted)]"
             :class="item.featured ? 'text-base max-w-md' : 'text-sm'"
           >
             {{ item.description }}

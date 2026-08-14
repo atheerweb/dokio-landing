@@ -54,20 +54,20 @@ const points = computed(() => [
                 v-for="(point, index) in points"
                 :key="point.title"
                 v-reveal="120 + index * 110"
-                class="flex gap-4"
+                class="group flex gap-4"
               >
-                <span class="glass-chip grid size-11 shrink-0 place-items-center rounded-2xl">
+                <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-dokio-50 text-dokio-700 icon-play">
                   <UIcon
                     :name="point.icon"
-                    class="size-5 text-white"
+                    class="size-5"
                   />
                 </span>
 
                 <div class="min-w-0">
-                  <h3 class="font-semibold">
+                  <h3 class="font-semibold text-[var(--ink)]">
                     {{ point.title }}
                   </h3>
-                  <p class="mt-1 text-sm leading-relaxed text-white/75">
+                  <p class="mt-1 text-sm leading-relaxed text-[var(--ink-muted)]">
                     {{ point.description }}
                   </p>
                 </div>

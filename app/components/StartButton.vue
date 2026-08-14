@@ -3,8 +3,10 @@ import { VENDOR_URL } from '~/utils/vendor'
 
 const props = withDefaults(defineProps<{
   size?: 'md' | 'xl'
+  attention?: boolean
 }>(), {
-  size: 'xl'
+  size: 'xl',
+  attention: false
 })
 
 const { t } = useI18n()
@@ -20,7 +22,7 @@ const sizeClass = computed(() =>
   <a
     :href="VENDOR_URL"
     class="glass-cta group inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white"
-    :class="sizeClass"
+    :class="[sizeClass, attention ? 'cta-attention' : '']"
   >
     {{ t('cta.button') }}
     <UIcon

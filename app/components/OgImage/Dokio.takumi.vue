@@ -16,8 +16,8 @@ withDefaults(defineProps<{
   <div
     class="h-full w-full flex flex-col justify-between"
     :style="{
-      backgroundColor: '#01133f',
-      color: '#ffffff',
+      backgroundColor: '#f0f4f9',
+      color: '#0f1b33',
       direction: dir,
       fontFamily: 'Rubik',
       padding: '64px'
@@ -33,7 +33,7 @@ withDefaults(defineProps<{
           marginInlineEnd: '16px'
         }"
       >
-      <span :style="{ fontSize: '28px', fontWeight: 600 }">
+      <span :style="{ fontSize: '28px', fontWeight: 600, color: '#0136a7' }">
         {{ brand }}
       </span>
     </div>
@@ -44,7 +44,8 @@ withDefaults(defineProps<{
           fontSize: '52px',
           fontWeight: 600,
           lineHeight: 1.15,
-          margin: 0
+          margin: 0,
+          color: '#0f1b33'
         }"
       >
         {{ title }}
@@ -53,7 +54,7 @@ withDefaults(defineProps<{
         :style="{
           fontSize: '26px',
           lineHeight: 1.4,
-          color: 'rgba(255,255,255,0.8)',
+          color: '#5b6b86',
           marginTop: '20px',
           maxWidth: '920px'
         }"
@@ -65,8 +66,8 @@ withDefaults(defineProps<{
     <p
       :style="{
         fontSize: '24px',
-        fontWeight: 400,
-        color: '#aec9f7',
+        fontWeight: 500,
+        color: '#0136a7',
         margin: 0
       }"
     >

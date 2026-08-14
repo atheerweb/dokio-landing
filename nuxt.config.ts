@@ -14,7 +14,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: {
-        class: 'dark'
+        class: 'light'
       },
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.png' }
@@ -31,8 +31,8 @@ export default defineNuxtConfig({
   },
 
   colorMode: {
-    preference: 'dark',
-    fallback: 'dark'
+    preference: 'light',
+    fallback: 'light'
   },
 
   routeRules: {

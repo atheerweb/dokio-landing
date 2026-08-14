@@ -13,24 +13,24 @@ const { t } = useI18n()
         class="relative"
       >
         <span
-          class="orb orb-cta"
+          class="orb orb-cta cta-breathe"
           aria-hidden="true"
         />
 
-        <div class="glass-raised relative overflow-hidden rounded-[2.25rem] px-6 py-14 text-center sm:px-16 sm:py-16">
-          <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+        <div class="glass-raised relative z-[1] overflow-hidden rounded-[2.25rem] px-6 py-14 text-center sm:px-16 sm:py-16">
+          <h2 class="text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">
             {{ t('cta.title') }}
           </h2>
 
-          <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-white/85 sm:text-lg">
+          <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
             {{ t('cta.description') }}
           </p>
 
           <div class="mt-9 flex justify-center">
-            <StartButton />
+            <StartButton attention />
           </div>
 
-          <p class="mt-5 text-sm text-white/60">
+          <p class="mt-5 text-sm text-[var(--ink-muted)]">
             {{ t('cta.note') }}
           </p>
         </div>

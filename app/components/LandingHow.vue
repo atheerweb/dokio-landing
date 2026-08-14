@@ -33,34 +33,36 @@ const steps = computed(() => [
         :description="t('how.description')"
       />
 
-      <ol class="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
-        <!-- connector runs behind the numbered chips; symmetric, so it reads in both directions -->
+      <ol
+        v-reveal
+        class="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8"
+      >
         <span
-          class="absolute inset-x-[16%] top-7 hidden h-px md:block"
-          style="background-image: linear-gradient(to inline-end, transparent, rgb(255 255 255 / 0.25), transparent)"
+          class="connector-draw absolute inset-x-[16%] top-7 hidden h-px md:block"
+          style="background-image: linear-gradient(to inline-end, transparent, rgb(1 54 167 / 0.25), transparent)"
           aria-hidden="true"
         />
 
         <li
           v-for="(step, index) in steps"
           :key="step.title"
-          v-reveal="index * 130"
-          class="relative text-center md:text-start"
+          v-reveal.scale="index * 130"
+          class="group relative text-center md:text-start"
         >
           <div class="flex items-center justify-center gap-3 md:justify-start">
-            <span class="glass-chip relative z-10 grid size-14 shrink-0 place-items-center rounded-full text-base font-semibold">
+            <span class="icon-play relative z-10 grid size-14 shrink-0 place-items-center rounded-full bg-dokio-50 text-base font-semibold text-dokio-700 ring-1 ring-dokio-100">
               {{ index + 1 }}
             </span>
             <UIcon
               :name="step.icon"
-              class="size-5 text-white/55"
+              class="size-5 text-dokio-400 transition-colors duration-300 group-hover:text-dokio-700"
             />
           </div>
 
-          <h3 class="mt-5 text-lg font-semibold">
+          <h3 class="mt-5 text-lg font-semibold text-[var(--ink)]">
             {{ step.title }}
           </h3>
-          <p class="mt-2 text-sm leading-relaxed text-white/75">
+          <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
             {{ step.description }}
           </p>
         </li>

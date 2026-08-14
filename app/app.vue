@@ -8,7 +8,7 @@ const htmlLang = computed(() => locale.value === 'ar' ? 'ar-EG' : 'en-US')
 
 useHead({
   htmlAttrs: {
-    class: 'dark',
+    class: 'light',
     lang: htmlLang,
     dir: htmlDir
   },
@@ -52,7 +52,7 @@ useSchemaOrg([
 <template>
   <UApp :dir="htmlDir">
     <div
-      class="relative min-h-dvh text-white"
+      class="relative min-h-dvh overflow-x-clip text-[var(--ink)]"
       :dir="htmlDir"
     >
       <AppBackground />

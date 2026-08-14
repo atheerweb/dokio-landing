@@ -18,7 +18,9 @@
     "headline": "Build your online store in Egypt,",
     "headlineAccent": "easily",
     "sub": "An e-commerce platform for Egyptian merchants — from product to order and payment, in one dashboard.",
-    "secondary": "See the features"
+    "secondary": "See the features",
+    "badgeOrder": "New order",
+    "badgeRevenue": "+EGP 2,400"
   },
   "features": {
     "eyebrow": "Features",
@@ -123,6 +125,7 @@
   },
   "footer": {
     "tagline": "E-commerce platform for the Egyptian market",
+    "growth": "Taking Egyptian brands to growth",
     "explore": "Explore",
     "rights": "All rights reserved"
   }
