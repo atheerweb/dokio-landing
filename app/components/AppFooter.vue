@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { t } = useI18n()
+const localePath = useLocalePath()
 const { navItems, goToSection } = useNav()
 </script>
 
@@ -17,12 +18,15 @@ const { navItems, goToSection } = useNav()
     <template #top>
       <div class="mx-auto grid max-w-6xl gap-10 py-12 sm:grid-cols-2 sm:py-16 lg:grid-cols-4">
         <div class="lg:col-span-2">
-          <div class="flex items-center gap-2.5">
+          <NuxtLink
+            :to="localePath('/')"
+            class="inline-flex items-center gap-2.5"
+          >
             <AppLogo class="size-9" />
             <span class="font-semibold">
               {{ t('brand') }}
             </span>
-          </div>
+          </NuxtLink>
           <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
             {{ t('footer.tagline') }}
           </p>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { VENDOR_URL } from '~/utils/vendor'
+
 const { t, locale } = useI18n()
 
 const htmlDir = computed(() => locale.value === 'ar' ? 'rtl' : 'ltr')
@@ -23,9 +25,28 @@ useSeoMeta({
   description: () => t('seo.description'),
   ogTitle: () => t('seo.title'),
   ogDescription: () => t('seo.description'),
-  ogImage: '/logo.png',
   twitterCard: 'summary_large_image'
 })
+
+defineOgImage('Dokio.takumi', {
+  title: () => t('seo.title'),
+  description: () => t('seo.description'),
+  brand: () => t('brand'),
+  dir: () => htmlDir.value
+})
+
+useSchemaOrg([
+  defineSoftwareApp({
+    name: t('brand'),
+    description: t('seo.description'),
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: 'https://dokio.shop',
+    offers: {
+      url: VENDOR_URL
+    }
+  })
+])
 </script>
 
 <template>

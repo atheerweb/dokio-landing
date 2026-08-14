@@ -4,7 +4,7 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/ui',
     '@nuxtjs/i18n',
-    '@nuxtjs/sitemap'
+    '@nuxtjs/seo'
   ],
 
   devtools: {
@@ -24,20 +24,22 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  site: {
+    url: 'https://dokio.shop',
+    name: 'Dokio',
+    description: 'Egyptian e-commerce platform for merchants.'
+  },
+
   colorMode: {
     preference: 'dark',
     fallback: 'dark'
   },
 
-  site: {
-    url: 'https://dokio.shop',
-    name: 'Dokio'
-  },
-
   routeRules: {
     '/': { prerender: true },
     '/en': { prerender: true },
-    '/sitemap.xml': { prerender: true }
+    '/sitemap.xml': { prerender: true },
+    '/robots.txt': { prerender: true }
   },
 
   compatibilityDate: '2026-06-30',
@@ -53,7 +55,7 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      { name: 'Rubik', provider: 'google', weights: [400, 500, 600, 700], subsets: ['latin', 'arabic'] }
+      { name: 'Rubik', provider: 'google', weights: [400, 500, 600, 700], subsets: ['latin', 'arabic'], global: true }
     ]
   },
 
@@ -66,5 +68,18 @@ export default defineNuxtConfig({
       { code: 'ar', language: 'ar-EG', name: 'العربية', dir: 'rtl', file: 'ar.json' },
       { code: 'en', language: 'en-US', name: 'English', dir: 'ltr', file: 'en.json' }
     ]
+  },
+
+  ogImage: {
+    fontSubsets: ['latin', 'arabic']
+  },
+
+  schemaOrg: {
+    identity: {
+      type: 'Organization',
+      name: 'Dokio',
+      url: 'https://dokio.shop',
+      logo: '/logo.png'
+    }
   }
 })

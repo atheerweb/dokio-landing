@@ -15,7 +15,8 @@
     "@iconify-json/simple-icons": "^1.2.93",
     "@nuxt/ui": "^4.10.0",
     "@nuxtjs/i18n": "^10.6.0",
-    "@nuxtjs/sitemap": "^8.3.4",
+    "@nuxtjs/seo": "^5.3.12",
+    "@takumi-rs/core": "^2.7.3",
     "nuxt": "^4.5.2",
     "tailwindcss": "^4.3.3"
   },
