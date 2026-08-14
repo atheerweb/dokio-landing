@@ -36,13 +36,13 @@ const points = computed(() => [
         />
 
         <div class="relative flex flex-col items-center gap-12 lg:flex-row lg:items-center lg:gap-16">
-          <DashboardMockup
+          <LandingDashboardMockup
             variant="storefront"
             class="block w-full lg:flex-[1.05]"
           />
 
           <div class="w-full lg:flex-1">
-            <SectionHeading
+            <LandingSectionHeading
               :eyebrow="t('showcase.eyebrow')"
               :title="t('showcase.title')"
               :description="t('showcase.description')"
@@ -57,7 +57,7 @@ const points = computed(() => [
                 class="group flex gap-4"
               >
                 <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-dokio-50 text-dokio-700 icon-play">
-                  <UIcon
+                  <UiIcon
                     :name="point.icon"
                     class="size-5"
                   />

@@ -50,7 +50,7 @@ useSchemaOrg([
 </script>
 
 <template>
-  <UApp :dir="htmlDir">
+  <UiApp :dir="htmlDir">
     <div
       class="relative min-h-dvh overflow-x-clip text-[var(--ink)]"
       :dir="htmlDir"
@@ -58,11 +58,11 @@ useSchemaOrg([
       <AppBackground />
       <AppHeader />
 
-      <UMain class="relative z-10">
+      <UiMain class="relative z-10">
         <NuxtPage />
-      </UMain>
+      </UiMain>
 
       <AppFooter />
     </div>
-  </UApp>
+  </UiApp>
 </template>

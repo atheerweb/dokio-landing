@@ -33,7 +33,7 @@ const toneClass = computed(() =>
     :class="[toneClass, sizeClass, attention ? 'cta-attention' : '']"
   >
     {{ t('cta.button') }}
-    <UIcon
+    <UiIcon
       name="i-lucide-arrow-right"
       class="rtl:-scale-x-100 transition-transform duration-300 ltr:group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
       :class="size === 'md' ? 'size-4' : 'size-5'"

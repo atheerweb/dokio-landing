@@ -12,7 +12,7 @@ withDefaults(defineProps<{
 
 <template>
   <span
-    class="inline-flex shrink-0"
+    class="inline-flex shrink-0 "
     :class="tone === 'inverse' ? 'text-white' : 'text-dokio-700'"
     aria-hidden="true"
   >

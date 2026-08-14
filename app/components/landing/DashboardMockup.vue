@@ -184,7 +184,7 @@ onBeforeUnmount(() => {
           class="grid size-9 place-items-center rounded-xl"
           :class="index === 0 ? 'bg-dokio-50 text-dokio-700' : 'text-slate-400'"
         >
-          <UIcon
+          <UiIcon
             :name="icon"
             class="size-4"
           />
@@ -199,7 +199,7 @@ onBeforeUnmount(() => {
 
           <div class="ms-auto flex items-center gap-2">
             <div class="hidden items-center gap-1.5 rounded-full bg-[#f0f4f9] px-2.5 py-1 ring-1 ring-dokio-100 sm:flex">
-              <UIcon
+              <UiIcon
                 name="i-lucide-search"
                 class="size-3 text-slate-400"
               />
@@ -230,7 +230,7 @@ onBeforeUnmount(() => {
                   {{ t(`mockup.${stat.key}`) }}
                 </p>
                 <span class="grid size-6 shrink-0 place-items-center rounded-lg bg-dokio-50 text-dokio-700">
-                  <UIcon
+                  <UiIcon
                     :name="stat.icon"
                     class="size-3"
                   />

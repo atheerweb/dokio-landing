@@ -1,0 +1,21 @@
+---
+description: Use Ui* adapters as the single source of truth for UI package components
+alwaysApply: true
+---
+
+# UI adapter pattern
+
+All Nuxt UI / third-party UI usage goes through thin adapters in `app/components/ui/`.
+
+## Rules
+
+- In app/feature code, use `Ui*` components only (`UiButton`, `UiIcon`, `UiHeader`, `UiFooter`, `UiApp`, `UiMain`, …).
+- Never use Nuxt UI `U*` components outside `app/components/ui/`.
+- When adding a new UI primitive, create `app/components/ui/Name.vue` that wraps the package component, then use `UiName` everywhere else.
+- When changing UI packages, update only the adapters under `app/components/ui/` — do not hunt through feature components.
+
+## Exceptions
+
+- `~/utils/vendor.ts` (`VENDOR_URL`) is the merchant app URL, not this pattern.
+- CSS may still `@import` the UI package stylesheet from `app/assets/css/main.css`.
+- Domain folders (`app/`, `landing/`, `shared/`) are separate from this rule — see `component-folders.mdc`.

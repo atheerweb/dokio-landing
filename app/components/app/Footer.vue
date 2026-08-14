@@ -5,7 +5,7 @@ const { navItems, goToSection } = useNav()
 </script>
 
 <template>
-  <UFooter
+  <UiFooter
     class="relative z-10"
     :ui="{
       root: 'bg-transparent border-t border-dokio-100',
@@ -53,7 +53,7 @@ const { navItems, goToSection } = useNav()
         </div>
 
         <div class="sm:justify-self-end">
-          <StartButton size="md" />
+          <SharedStartButton size="md" />
         </div>
       </div>
     </template>
@@ -63,5 +63,5 @@ const { navItems, goToSection } = useNav()
         © {{ new Date().getFullYear() }} {{ t('brand') }} · {{ t('footer.rights') }}
       </p>
     </template>
-  </UFooter>
+  </UiFooter>
 </template>

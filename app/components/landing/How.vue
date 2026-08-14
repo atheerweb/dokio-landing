@@ -26,7 +26,7 @@ const steps = computed(() => [
     class="scroll-mt-24 px-4 py-24 sm:py-32"
   >
     <div class="mx-auto max-w-5xl">
-      <SectionHeading
+      <LandingSectionHeading
         v-reveal
         :eyebrow="t('how.eyebrow')"
         :title="t('how.title')"
@@ -53,7 +53,7 @@ const steps = computed(() => [
             <span class="icon-play relative z-10 grid size-14 shrink-0 place-items-center rounded-full bg-dokio-50 text-base font-semibold text-dokio-700 ring-1 ring-dokio-100">
               {{ index + 1 }}
             </span>
-            <UIcon
+            <UiIcon
               :name="step.icon"
               class="size-5 text-dokio-400 transition-colors duration-300 group-hover:text-dokio-700"
             />

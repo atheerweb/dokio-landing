@@ -34,9 +34,9 @@ const { t } = useI18n()
           class="rise mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
           style="--rise-delay: 270ms"
         >
-          <StartButton attention />
+          <SharedStartButton attention />
 
-          <UButton
+          <UiButton
             :label="t('hero.secondary')"
             to="#features"
             trailing-icon="i-lucide-chevron-down"
@@ -74,14 +74,14 @@ const { t } = useI18n()
           class="float-badge float-badge-b glass-chip absolute bottom-6 z-10 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-emerald-700 shadow-sm start-1 sm:start-4 lg:-start-3"
           style="--badge-delay: 1.1s"
         >
-          <UIcon
+          <UiIcon
             name="i-lucide-trending-up"
             class="size-3.5"
           />
           {{ t('hero.badgeRevenue') }}
         </div>
 
-        <DashboardMockup class="float mockup-tilt relative z-[1] block" />
+        <LandingDashboardMockup class="float mockup-tilt relative z-[1] block" />
       </div>
     </div>
   </section>

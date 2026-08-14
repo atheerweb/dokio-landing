@@ -1,0 +1,33 @@
+---
+description: Keep components grouped by domain folder (app, landing, ui, shared)
+alwaysApply: true
+---
+
+# Component folder layout
+
+Group Vue components by domain under `app/components/`. Nuxt path prefixes become the component name.
+
+| Folder | Auto-import prefix | Purpose |
+|--------|--------------------|---------|
+| `app/` | `App*` | Shell: header, footer, logo, background, lang switch |
+| `landing/` | `Landing*` | Marketing page sections and related pieces |
+| `ui/` | `Ui*` | Third-party UI package adapters only |
+| `shared/` | `Shared*` | Cross-domain primitives (e.g. start CTA button) |
+| `OgImage/` | `OgImage*` | OG image templates |
+
+## Rules
+
+- Put new shell chrome in `components/app/` (file `Header.vue` → `AppHeader`).
+- Put new landing sections in `components/landing/` (file `Hero.vue` → `LandingHero`).
+- Put UI-library wrappers only in `components/ui/` (see ui-adapters rule).
+- Put reusable pieces used by both app and landing in `components/shared/`.
+- Do not leave feature components loose at `components/*.vue` root.
+
+## Examples
+
+```
+components/app/Logo.vue          → AppLogo
+components/landing/Cta.vue       → LandingCta
+components/shared/StartButton.vue → SharedStartButton
+components/ui/Button.vue         → UiButton
+```

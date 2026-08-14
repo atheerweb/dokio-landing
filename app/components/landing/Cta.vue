@@ -24,10 +24,10 @@ const trusts = computed(() => [
 
         <div class="cta-panel relative z-1 overflow-hidden rounded-[2.25rem] px-6 py-14 sm:px-12 sm:py-16 lg:px-16">
           <div class="relative z-1 flex flex-col items-center">
-            <span class="grid size-12 place-items-center rounded-[26%] bg-[#0f1b33] shadow-[0_12px_28px_-12px_rgb(1_19_63/0.55)] ring-1 ring-white/10">
+            <span class="grid size-14 place-items-center rounded-[26%] bg-white/90 shadow-[0_12px_28px_-12px_rgb(1_19_63/0.55)] ring-1 ring-white/10">
               <AppLogo
-                tone="inverse"
-                class="size-7"
+                tone="brand"
+                class="size-10"
               />
             </span>
 
@@ -37,10 +37,10 @@ const trusts = computed(() => [
                   {{ t('cta.titleLead') }}
                 </span>
                 <span class="mt-2 flex flex-col items-center justify-center gap-4 sm:mt-3 sm:flex-row sm:flex-wrap sm:gap-x-5 sm:gap-y-3">
-                  <span class="text-4xl font-semibold sm:text-5xl lg:text-[3.25rem]">
+                  <span class="text-4xl font-semibold sm:text-5xl lg:text-[3.25rem] text-white/90">
                     {{ t('cta.titleAccent') }}
                   </span>
-                  <StartButton
+                  <SharedStartButton
                     attention
                     tone="light"
                   />
@@ -54,7 +54,7 @@ const trusts = computed(() => [
                 :key="trust.label"
                 class="inline-flex items-center gap-2"
               >
-                <UIcon
+                <UiIcon
                   :name="trust.icon"
                   class="size-4 shrink-0 text-white"
                 />

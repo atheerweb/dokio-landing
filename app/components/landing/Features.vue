@@ -39,7 +39,7 @@ const items = computed(() => [
     class="scroll-mt-24 px-4 py-24 sm:py-32"
   >
     <div class="mx-auto max-w-6xl">
-      <SectionHeading
+      <LandingSectionHeading
         v-reveal
         :eyebrow="t('features.eyebrow')"
         :title="t('features.title')"
@@ -55,7 +55,7 @@ const items = computed(() => [
           :class="item.span"
         >
           <span class="icon-play grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-dokio-100 to-dokio-50 text-dokio-700 ring-1 ring-white/70 ring-inset">
-            <UIcon
+            <UiIcon
               :name="item.icon"
               class="size-5"
             />

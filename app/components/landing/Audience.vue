@@ -26,7 +26,7 @@ const items = computed(() => [
     class="scroll-mt-24 px-4 py-24 sm:py-32"
   >
     <div class="mx-auto max-w-5xl">
-      <SectionHeading
+      <LandingSectionHeading
         v-reveal
         :eyebrow="t('audience.eyebrow')"
         :title="t('audience.title')"
@@ -41,7 +41,7 @@ const items = computed(() => [
           class="group glass-soft sheen hover-lift overflow-hidden rounded-3xl p-6"
         >
           <span class="icon-play inline-flex rounded-xl bg-gradient-to-br from-dokio-100 to-dokio-50 p-2 text-dokio-600 ring-1 ring-white/70 ring-inset">
-            <UIcon
+            <UiIcon
               :name="item.icon"
               class="size-6"
             />
