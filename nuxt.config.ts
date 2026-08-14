@@ -3,7 +3,8 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     '@nuxt/ui',
-    '@nuxtjs/i18n'
+    '@nuxtjs/i18n',
+    '@nuxtjs/sitemap'
   ],
 
   devtools: {
@@ -28,9 +29,15 @@ export default defineNuxtConfig({
     fallback: 'dark'
   },
 
+  site: {
+    url: 'https://dokio.shop',
+    name: 'Dokio'
+  },
+
   routeRules: {
     '/': { prerender: true },
-    '/en': { prerender: true }
+    '/en': { prerender: true },
+    '/sitemap.xml': { prerender: true }
   },
 
   compatibilityDate: '2026-06-30',
@@ -51,6 +58,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    baseUrl: 'https://dokio.shop',
     defaultLocale: 'ar',
     strategy: 'prefix_except_default',
     detectBrowserLanguage: false,
