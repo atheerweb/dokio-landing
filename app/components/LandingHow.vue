@@ -1,0 +1,70 @@
+<script setup lang="ts">
+const { t } = useI18n()
+
+const steps = computed(() => [
+  {
+    icon: 'i-lucide-user-plus',
+    title: t('how.account.title'),
+    description: t('how.account.description')
+  },
+  {
+    icon: 'i-lucide-images',
+    title: t('how.catalog.title'),
+    description: t('how.catalog.description')
+  },
+  {
+    icon: 'i-lucide-rocket',
+    title: t('how.sell.title'),
+    description: t('how.sell.description')
+  }
+])
+</script>
+
+<template>
+  <section
+    id="how"
+    class="scroll-mt-24 px-4 py-24 sm:py-32"
+  >
+    <div class="mx-auto max-w-5xl">
+      <SectionHeading
+        v-reveal
+        :eyebrow="t('how.eyebrow')"
+        :title="t('how.title')"
+        :description="t('how.description')"
+      />
+
+      <ol class="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+        <!-- connector runs behind the numbered chips; symmetric, so it reads in both directions -->
+        <span
+          class="absolute inset-x-[16%] top-7 hidden h-px md:block"
+          style="background-image: linear-gradient(to inline-end, transparent, rgb(255 255 255 / 0.25), transparent)"
+          aria-hidden="true"
+        />
+
+        <li
+          v-for="(step, index) in steps"
+          :key="step.title"
+          v-reveal="index * 130"
+          class="relative text-center md:text-start"
+        >
+          <div class="flex items-center justify-center gap-3 md:justify-start">
+            <span class="glass-chip relative z-10 grid size-14 shrink-0 place-items-center rounded-full text-base font-semibold">
+              {{ index + 1 }}
+            </span>
+            <UIcon
+              :name="step.icon"
+              class="size-5 text-white/55"
+            />
+          </div>
+
+          <h3 class="mt-5 text-lg font-semibold">
+            {{ step.title }}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/75">
+            {{ step.description }}
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</template>

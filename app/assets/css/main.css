@@ -2,17 +2,462 @@
 @import "@nuxt/ui";
 
 @theme static {
-  --font-sans: 'Public Sans', sans-serif;
+  --font-sans: "Rubik", sans-serif;
 
-  --color-green-50: #EFFDF5;
-  --color-green-100: #D9FBE8;
-  --color-green-200: #B3F5D1;
-  --color-green-300: #75EDAE;
-  --color-green-400: #00DC82;
-  --color-green-500: #00C16A;
-  --color-green-600: #00A155;
-  --color-green-700: #007F45;
-  --color-green-800: #016538;
-  --color-green-900: #0A5331;
-  --color-green-950: #052E16;
+  --color-dokio-50: #eef4ff;
+  --color-dokio-100: #d6e6ff;
+  --color-dokio-200: #aec9f7;
+  --color-dokio-300: #7aa6ec;
+  --color-dokio-400: #3d7ad6;
+  --color-dokio-500: #1a5bc4;
+  --color-dokio-600: #0247b8;
+  --color-dokio-700: #0136a7;
+  --color-dokio-800: #012a82;
+  --color-dokio-900: #011f61;
+  --color-dokio-950: #01133f;
+}
+
+:root {
+  /* Light arrives from the top of the leading edge; both flip under RTL. */
+  --glass-angle: 160deg;
+  --sheen-dir: 1;
+  --drift-x: 5%;
+  color-scheme: dark;
+}
+
+[dir="rtl"] {
+  --glass-angle: 200deg;
+  --sheen-dir: -1;
+  --drift-x: -5%;
+}
+
+html,
+body,
+#__nuxt {
+  min-height: 100dvh;
+  background-color: var(--color-dokio-950);
+  color: #fff;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Arabic shaping breaks under negative letter-spacing, and needs more leading. */
+[dir="rtl"] body {
+  line-height: 1.85;
+}
+
+[dir="rtl"] .tracking-tight,
+[dir="rtl"] .tracking-tighter {
+  letter-spacing: normal;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+@layer components {
+  .bg-field {
+    background:
+      radial-gradient(120rem 60rem at 50% -25%, rgb(2 71 184 / 0.5), transparent 62%),
+      radial-gradient(80rem 50rem at 50% 118%, rgb(1 54 167 / 0.42), transparent 60%);
+  }
+
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+  }
+
+  /* Shared specular edge: a gradient hairline, brightest where light lands. */
+  .glass-chip,
+  .glass-soft,
+  .glass-card,
+  .glass-raised {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .glass-chip::before,
+  .glass-soft::before,
+  .glass-card::before,
+  .glass-raised::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      var(--glass-angle),
+      rgb(255 255 255 / 0.5),
+      rgb(255 255 255 / 0.1) 38%,
+      rgb(255 255 255 / 0.02) 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glass-chip {
+    background: linear-gradient(
+      var(--glass-angle),
+      rgb(255 255 255 / 0.16),
+      rgb(255 255 255 / 0.06)
+    );
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+  }
+
+  /* Lightest surface: used where cards should recede behind the showcase. */
+  .glass-soft {
+    background: linear-gradient(
+      var(--glass-angle),
+      rgb(255 255 255 / 0.08),
+      rgb(255 255 255 / 0.03)
+    );
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+  }
+
+  .glass-card {
+    background: linear-gradient(
+      var(--glass-angle),
+      rgb(255 255 255 / 0.13),
+      rgb(255 255 255 / 0.05) 55%,
+      rgb(1 54 167 / 0.16)
+    );
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    box-shadow: 0 12px 32px rgb(0 10 40 / 0.28);
+  }
+
+  .glass-raised {
+    background: linear-gradient(
+      var(--glass-angle),
+      rgb(255 255 255 / 0.22),
+      rgb(255 255 255 / 0.07) 45%,
+      rgb(1 54 167 / 0.3)
+    );
+    backdrop-filter: blur(32px) saturate(185%);
+    -webkit-backdrop-filter: blur(32px) saturate(185%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 32px 64px -12px rgb(0 8 36 / 0.55);
+  }
+
+  /* Primary action. Deliberately not a Nuxt UI button variant: owning the
+     surface outright avoids overriding framework utilities with !important. */
+  .glass-cta {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(
+      var(--glass-angle),
+      rgb(255 255 255 / 0.3),
+      rgb(255 255 255 / 0.14)
+    );
+    backdrop-filter: blur(18px) saturate(170%);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      0 12px 28px -8px rgb(0 12 48 / 0.55);
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .glass-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      var(--glass-angle),
+      rgb(255 255 255 / 0.7),
+      rgb(255 255 255 / 0.2) 60%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glass-cta:hover {
+    background: linear-gradient(
+      var(--glass-angle),
+      rgb(255 255 255 / 0.42),
+      rgb(255 255 255 / 0.2)
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      0 18px 36px -10px rgb(0 12 48 / 0.6);
+    transform: translateY(-1px);
+  }
+
+  .glass-cta:focus-visible {
+    outline: 2px solid rgb(255 255 255 / 0.9);
+    outline-offset: 3px;
+  }
+
+  .glass-cta:active {
+    transform: translateY(0);
+  }
+
+  /* Light sweep on hover; requires overflow-hidden on the host. */
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(
+      var(--glass-angle),
+      transparent 30%,
+      rgb(255 255 255 / 0.14) 50%,
+      transparent 70%
+    );
+    opacity: 0;
+    transform: translate3d(calc(var(--sheen-dir) * -60%), 0, 0);
+    transition: opacity 0.5s ease, transform 0.9s ease;
+    pointer-events: none;
+  }
+
+  .sheen:hover::after,
+  .sheen:focus-visible::after {
+    opacity: 1;
+    transform: translate3d(calc(var(--sheen-dir) * 60%), 0, 0);
+  }
+
+  .hover-lift {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -12px rgb(0 8 36 / 0.5);
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    filter: blur(90px);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Above-the-fold entrance: animates on load rather than on scroll. */
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+}
+
+.orb-a {
+  width: min(60vw, 40rem);
+  height: min(60vw, 40rem);
+  background: #0247b8;
+  opacity: 0.5;
+  top: -14%;
+  inset-inline-start: -10%;
+  animation: orb-drift 22s ease-in-out infinite;
+}
+
+.orb-b {
+  width: min(48vw, 32rem);
+  height: min(48vw, 32rem);
+  background: #1a5bc4;
+  opacity: 0.42;
+  bottom: -12%;
+  inset-inline-end: -8%;
+  animation: orb-drift 28s ease-in-out infinite reverse;
+}
+
+.orb-c {
+  width: min(34vw, 22rem);
+  height: min(34vw, 22rem);
+  background: #7aa6ec;
+  opacity: 0.16;
+  top: 34%;
+  inset-inline-start: 46%;
+  animation: orb-drift 19s ease-in-out infinite;
+}
+
+/* Glow seated behind the hero mockup. */
+.orb-hero {
+  width: 108%;
+  height: 78%;
+  top: 12%;
+  inset-inline-start: -4%;
+  background: radial-gradient(circle, rgb(61 122 214 / 0.6), transparent 70%);
+  border-radius: 0;
+  opacity: 0.75;
+  filter: blur(64px);
+}
+
+/* Glow seated behind the showcase frame. */
+.orb-showcase {
+  width: 70%;
+  height: 90%;
+  top: 5%;
+  inset-inline-start: -10%;
+  background: radial-gradient(circle, rgb(26 91 196 / 0.5), transparent 70%);
+  border-radius: 0;
+  opacity: 0.8;
+  filter: blur(72px);
+}
+
+/* Glow behind the closing call to action. */
+.orb-cta {
+  width: 80%;
+  height: 120%;
+  top: -10%;
+  inset-inline-start: 10%;
+  background: radial-gradient(circle, rgb(2 71 184 / 0.6), transparent 68%);
+  border-radius: 0;
+  opacity: 0.85;
+  filter: blur(76px);
+}
+
+/* Pale specular orb: gives the glass something bright to refract. */
+.orb-highlight {
+  width: min(26vw, 15rem);
+  height: min(26vw, 15rem);
+  background: #eef4ff;
+  opacity: 0.12;
+  top: -6%;
+  inset-inline-start: 24%;
+  filter: blur(70px);
+  animation: orb-drift 25s ease-in-out infinite reverse;
+}
+
+.float {
+  animation: float 9s ease-in-out infinite;
+}
+
+/* Perspective tilt for product mockups; leans away from the reading edge. */
+.mockup-tilt {
+  --tilt: -7deg;
+}
+
+[dir="rtl"] .mockup-tilt {
+  --tilt: 7deg;
+}
+
+@media (min-width: 1024px) {
+  .mockup-tilt {
+    transform: perspective(1600px) rotateY(var(--tilt)) rotateX(2deg);
+    transition: transform 0.6s ease;
+  }
+
+  .mockup-tilt:hover {
+    transform: perspective(1600px) rotateY(0deg) rotateX(0deg);
+  }
+}
+
+@keyframes orb-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(var(--drift-x), -7%) scale(1.1);
+  }
+}
+
+/* Animates `translate` rather than `transform` so it composes with .mockup-tilt
+   on the same element, avoiding an ancestor transform that would break
+   backdrop-filter on the glass frame. */
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Browsers without backdrop-filter get flat translucent fills instead of clear panels. */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-chip,
+  .glass-soft,
+  .glass-card,
+  .glass-raised,
+  .glass-cta {
+    background: rgb(1 31 97 / 0.88);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .float,
+  .rise {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .sheen::after,
+  .hover-lift,
+  .glass-cta {
+    transition: none;
+  }
+
+  .hover-lift:hover,
+  .glass-cta:hover {
+    transform: none;
+  }
+
+  .mockup-tilt {
+    transition: none;
+  }
 }

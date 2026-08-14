@@ -1,0 +1,129 @@
+{
+  "brand": "Dokio",
+  "seo": {
+    "title": "Dokio — E-commerce platform",
+    "description": "Build your online store in Egypt, easily with Dokio. Manage products, orders, and payments in one place."
+  },
+  "nav": {
+    "features": "Features",
+    "showcase": "Platform",
+    "how": "How it works",
+    "audience": "Who it’s for",
+    "start": "Start",
+    "language": "Choose language",
+    "menu": "Menu"
+  },
+  "hero": {
+    "eyebrow": "An Egyptian e-commerce platform",
+    "headline": "Build your online store in Egypt,",
+    "headlineAccent": "easily",
+    "sub": "An e-commerce platform for Egyptian merchants — from product to order and payment, in one dashboard.",
+    "secondary": "See the features"
+  },
+  "features": {
+    "eyebrow": "Features",
+    "title": "Everything you need to run your store",
+    "description": "Clear tools for your storefront, catalog, orders, and payments — built for the Egyptian market.",
+    "store": {
+      "title": "Store",
+      "description": "Launch a branded storefront in minutes, ready to welcome customers."
+    },
+    "products": {
+      "title": "Products",
+      "description": "Add products and manage prices, stock, and photos from one place."
+    },
+    "orders": {
+      "title": "Orders",
+      "description": "Track every order from confirmation to delivery — without spreadsheet chaos."
+    },
+    "payments": {
+      "title": "Payments",
+      "description": "Get paid in EGP via cards, transfers, and cash on delivery."
+    }
+  },
+  "showcase": {
+    "eyebrow": "Platform",
+    "title": "Your whole store in one dashboard",
+    "description": "A clear interface that surfaces what matters: revenue, orders, and stock at a glance.",
+    "overview": {
+      "title": "The full picture",
+      "description": "Revenue, orders, and visitors up front — no complicated reports."
+    },
+    "control": {
+      "title": "Full control",
+      "description": "Update prices, stock, and order status in a few steps."
+    },
+    "mobile": {
+      "title": "From any device",
+      "description": "Run your store from mobile or desktop, just as easily."
+    }
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Start selling in three steps",
+    "description": "From sign-up to your first order — a clear path with no technical overhead.",
+    "account": {
+      "title": "Create your account",
+      "description": "Sign up and open your merchant dashboard in minutes."
+    },
+    "catalog": {
+      "title": "Add your products",
+      "description": "Upload photos and set prices and inventory."
+    },
+    "sell": {
+      "title": "Start selling",
+      "description": "Publish your store and start receiving orders."
+    }
+  },
+  "audience": {
+    "eyebrow": "Who it’s for",
+    "title": "Built to grow with you",
+    "description": "Whether you are just starting or scaling a brand — Dokio matches your stage.",
+    "merchants": {
+      "title": "Merchants",
+      "description": "Launch your store without a tech team or a complicated setup."
+    },
+    "brands": {
+      "title": "Brands",
+      "description": "Offer a polished buying experience that matches your name."
+    },
+    "growing": {
+      "title": "Growing shops",
+      "description": "Scale sales as orders increase — without losing control."
+    }
+  },
+  "cta": {
+    "title": "Ready to launch your store?",
+    "description": "Start now and run your store from the Dokio dashboard.",
+    "button": "Start",
+    "note": "No technical experience needed — you start in minutes."
+  },
+  "mockup": {
+    "dashboard": "Merchant dashboard",
+    "search": "Search orders or products",
+    "revenue": "Revenue this month",
+    "orders": "Orders",
+    "visitors": "Visitors",
+    "trend": "+18% vs last month",
+    "latestOrders": "Latest orders",
+    "currency": "EGP",
+    "storefront": "Your store",
+    "addToCart": "Add to cart",
+    "inStock": "In stock",
+    "status": {
+      "confirmed": "Confirmed",
+      "processing": "Processing",
+      "delivered": "Delivered"
+    },
+    "products": {
+      "shirt": "Linen shirt",
+      "bag": "Leather bag",
+      "earbuds": "Wireless earbuds"
+    }
+  },
+  "footer": {
+    "tagline": "E-commerce platform for the Egyptian market",
+    "explore": "Explore",
+    "rights": "All rights reserved"
+  }
+}
