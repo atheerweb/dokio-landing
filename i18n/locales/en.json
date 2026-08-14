@@ -95,8 +95,14 @@
     }
   },
   "cta": {
+    "titleLead": "Ready to make your next move",
+    "titleAccent": "your best move",
     "title": "Ready to launch your store?",
     "description": "Start now and run your store from the Dokio dashboard.",
+    "trusts": {
+      "setup": "No technical experience needed",
+      "minutes": "You start in minutes"
+    },
     "button": "Start",
     "note": "No technical experience needed — you start in minutes."
   },

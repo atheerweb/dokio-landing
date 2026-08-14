@@ -41,7 +41,7 @@ const orders = computed(() => [
     amount: '640',
     status: t('mockup.status.delivered'),
     tone: 'text-emerald-700 bg-emerald-50',
-    swatch: 'from-dokio-100 to-dokio-300',
+    image: '/products/shirt.png',
     pulse: false
   },
   {
@@ -49,7 +49,7 @@ const orders = computed(() => [
     amount: '1,180',
     status: t('mockup.status.processing'),
     tone: 'text-amber-700 bg-amber-50',
-    swatch: 'from-dokio-200 to-dokio-500',
+    image: '/products/bag.png',
     pulse: true
   },
   {
@@ -57,7 +57,7 @@ const orders = computed(() => [
     amount: '890',
     status: t('mockup.status.confirmed'),
     tone: 'text-dokio-700 bg-dokio-50',
-    swatch: 'from-dokio-100 to-dokio-400',
+    image: '/products/earbuds.png',
     pulse: false
   }
 ])
@@ -66,17 +66,17 @@ const products = computed(() => [
   {
     name: t('mockup.products.shirt'),
     price: '640',
-    swatch: 'from-dokio-100 to-dokio-400'
+    image: '/products/shirt.png'
   },
   {
     name: t('mockup.products.bag'),
     price: '1,180',
-    swatch: 'from-dokio-200 to-dokio-500'
+    image: '/products/bag.png'
   },
   {
     name: t('mockup.products.earbuds'),
     price: '890',
-    swatch: 'from-dokio-50 to-dokio-300'
+    image: '/products/earbuds.png'
   }
 ])
 
@@ -342,10 +342,15 @@ onBeforeUnmount(() => {
                 class="mockup-row flex items-center gap-2.5 px-3 py-2"
                 :style="{ '--row-delay': `${360 + index * 90}ms` }"
               >
-                <span
-                  class="size-7 shrink-0 rounded-lg bg-gradient-to-br rtl:bg-gradient-to-bl"
-                  :class="order.swatch"
-                />
+                <span class="size-7 shrink-0 overflow-hidden rounded-lg bg-dokio-50 ring-1 ring-dokio-100">
+                  <img
+                    :src="order.image"
+                    alt=""
+                    class="size-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </span>
                 <p class="min-w-0 flex-1 truncate text-[11px] font-medium text-[var(--ink)]">
                   {{ order.name }}
                 </p>
@@ -374,10 +379,15 @@ onBeforeUnmount(() => {
             :class="index === 2 ? 'hidden sm:block' : ''"
             :style="{ '--row-delay': `${index * 110}ms` }"
           >
-            <div
-              class="aspect-4/3 bg-gradient-to-br rtl:bg-gradient-to-bl"
-              :class="product.swatch"
-            />
+            <div class="aspect-4/3 overflow-hidden bg-dokio-50">
+              <img
+                :src="product.image"
+                alt=""
+                class="size-full object-cover"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
             <div class="space-y-1.5 p-2.5">
               <p class="truncate text-[11px] font-medium text-[var(--ink)]">
                 {{ product.name }}

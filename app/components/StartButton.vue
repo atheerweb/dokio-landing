@@ -4,9 +4,11 @@ import { VENDOR_URL } from '~/utils/vendor'
 const props = withDefaults(defineProps<{
   size?: 'md' | 'xl'
   attention?: boolean
+  tone?: 'brand' | 'light'
 }>(), {
   size: 'xl',
-  attention: false
+  attention: false,
+  tone: 'brand'
 })
 
 const { t } = useI18n()
@@ -16,13 +18,19 @@ const sizeClass = computed(() =>
     ? 'gap-1.5 px-4 py-2 text-sm'
     : 'gap-2 px-7 py-3 text-base'
 )
+
+const toneClass = computed(() =>
+  props.tone === 'light'
+    ? 'glass-cta-light text-dokio-800'
+    : 'glass-cta text-white'
+)
 </script>
 
 <template>
   <a
     :href="VENDOR_URL"
-    class="glass-cta group inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white"
-    :class="[sizeClass, attention ? 'cta-attention' : '']"
+    class="group inline-flex shrink-0 items-center justify-center rounded-full font-semibold"
+    :class="[toneClass, sizeClass, attention ? 'cta-attention' : '']"
   >
     {{ t('cta.button') }}
     <UIcon
