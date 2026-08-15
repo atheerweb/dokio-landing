@@ -13,7 +13,9 @@ export function useNav() {
 
   function goToSection(id: string) {
     menuOpen.value = false
-    activeSection.value = id
+    if (navItems.value.some(item => item.id === id)) {
+      activeSection.value = id
+    }
 
     const el = document.getElementById(id)
     if (el) {

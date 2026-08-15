@@ -1,32 +1,17 @@
 <script setup lang="ts">
+import { SOCIAL_LINKS } from '~/utils/social'
+
 const { t } = useI18n()
-const localePath = useLocalePath()
-const { navItems, goToSection } = useNav()
+
+const year = new Date().getFullYear()
 </script>
 
 <template>
-  <UiFooter
-    class="relative z-10"
-    :ui="{
-      root: 'bg-transparent border-t border-dokio-100',
-      top: 'px-4 sm:px-6',
-      container: 'max-w-6xl px-4 sm:px-6 py-6',
-      left: 'flex items-center justify-center lg:justify-start lg:flex-1 gap-x-1.5 mt-3 lg:mt-0 lg:order-1',
-      right: 'lg:flex-1 flex items-center justify-center lg:justify-end gap-x-1.5 lg:order-3'
-    }"
-  >
-    <template #top>
-      <div class="mx-auto grid max-w-6xl gap-10 py-12 sm:grid-cols-2 sm:py-16 lg:grid-cols-4">
-        <div class="lg:col-span-2">
-          <NuxtLink
-            :to="localePath('/')"
-            class="inline-flex items-center gap-2.5"
-          >
-            <AppLogo class="size-9" />
-            <span class="font-semibold text-[var(--ink)]">
-              {{ t('brand') }}
-            </span>
-          </NuxtLink>
+  <footer class="relative z-10 px-4 pb-8 sm:px-6 sm:pb-10">
+    <div class="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-dokio-100 bg-white/75 shadow-[0_16px_40px_-28px_rgb(15_27_51_/_0.18)] backdrop-blur-xl sm:rounded-[2.25rem]">
+      <div class="grid gap-10 px-6 py-10 sm:grid-cols-2 sm:px-8 sm:py-12 lg:grid-cols-4 lg:gap-8 lg:px-10">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <AppBrandLink  />
           <p class="mt-4 max-w-xs text-sm leading-relaxed text-[var(--ink-muted)]">
             {{ t('footer.tagline') }}
           </p>
@@ -35,33 +20,32 @@ const { navItems, goToSection } = useNav()
           </p>
         </div>
 
-        <div>
-          <p class="text-xs font-semibold text-slate-400 rtl:tracking-normal ltr:uppercase ltr:tracking-wide">
-            {{ t('footer.explore') }}
-          </p>
-          <nav class="mt-4 flex flex-col gap-2.5 text-sm">
-            <a
-              v-for="item in navItems"
-              :key="item.id"
-              :href="`#${item.id}`"
-              class="text-[var(--ink-muted)] transition-colors hover:text-dokio-700"
-              @click.prevent="goToSection(item.id)"
-            >
-              {{ item.label }}
-            </a>
-          </nav>
-        </div>
+        <AppFooterNav :heading="t('footer.explore')" />
+        <AppFooterSocials />
+        <AppFooterStart />
+      </div>
 
-        <div class="sm:justify-self-end">
-          <SharedStartButton size="md" />
+      <div class="flex flex-col gap-4 border-t border-dokio-100 px-6 py-5 text-sm text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+        <p>
+          © {{ year }} {{ t('brand') }} · {{ t('footer.rights') }} · {{ t('footer.made') }}
+        </p>
+        <div class="flex items-center gap-3">
+          <a
+            v-for="link in SOCIAL_LINKS"
+            :key="link.key"
+            :href="link.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[var(--ink-muted)] transition-colors hover:text-dokio-700"
+            :aria-label="t(`footer.social.${link.key}`)"
+          >
+            <UiIcon
+              :name="link.icon"
+              class="size-4"
+            />
+          </a>
         </div>
       </div>
-    </template>
-
-    <template #left>
-      <p class="text-sm text-slate-400">
-        © {{ new Date().getFullYear() }} {{ t('brand') }} · {{ t('footer.rights') }}
-      </p>
-    </template>
-  </UiFooter>
+    </div>
+  </footer>
 </template>

@@ -133,6 +133,18 @@
     "tagline": "E-commerce platform for the Egyptian market",
     "growth": "Taking Egyptian brands to growth",
     "explore": "Explore",
+    "socials": "Socials",
+    "social": {
+      "facebook": "Facebook",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "whatsapp": "WhatsApp"
+    },
+    "start": {
+      "title": "Get started",
+      "description": "Create your Dokio account in minutes — no technical setup."
+    },
+    "made": "Made in Egypt",
     "rights": "All rights reserved"
   }
 }

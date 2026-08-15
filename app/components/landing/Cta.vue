@@ -10,7 +10,7 @@ const trusts = computed(() => [
 <template>
   <section
     id="start"
-    class="scroll-mt-24 px-4 pt-8 pb-28 sm:pb-36"
+    class="scroll-mt-24 px-4 pt-8 pb-16 sm:pb-20"
   >
     <div class="mx-auto max-w-5xl">
       <div
