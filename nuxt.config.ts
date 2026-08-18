@@ -4,7 +4,8 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/ui',
     '@nuxtjs/i18n',
-    '@nuxtjs/seo'
+    '@nuxtjs/seo',
+    '@nuxt/scripts'
   ],
 
   devtools: {
@@ -40,6 +41,15 @@ export default defineNuxtConfig({
     '/en': { prerender: true },
     '/sitemap.xml': { prerender: true },
     '/robots.txt': { prerender: true }
+  },
+
+  scripts: {
+    registry: {
+      googleAnalytics: {
+        id: 'G-KBZGLMKZXW',
+        trigger: 'onNuxtReady'
+      }
+    }
   },
 
   compatibilityDate: '2026-06-30',
