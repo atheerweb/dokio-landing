@@ -2,10 +2,9 @@ export function useNav() {
   const { t } = useI18n()
 
   const navItems = computed(() => [
-    { id: 'features', label: t('nav.features') },
-    { id: 'showcase', label: t('nav.showcase') },
-    { id: 'how', label: t('nav.how') },
-    { id: 'audience', label: t('nav.audience') }
+    { id: 'journey', label: t('nav.journey') },
+    { id: 'platform', label: t('nav.platform') },
+    { id: 'egypt', label: t('nav.egypt') }
   ])
 
   const activeSection = useState('dokio-active-section', () => '')
@@ -13,14 +12,12 @@ export function useNav() {
 
   function goToSection(id: string) {
     menuOpen.value = false
+
     if (navItems.value.some(item => item.id === id)) {
       activeSection.value = id
     }
 
-    const el = document.getElementById(id)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return {

@@ -11,30 +11,39 @@ const { navItems, activeSection, goToSection } = useNav()
 <template>
   <nav
     :class="variant === 'desktop'
-      ? 'hidden items-center gap-1 lg:flex'
-      : 'flex flex-col gap-1'"
+      ? 'hidden items-center gap-8 lg:flex'
+      : 'flex flex-col'"
   >
     <a
       v-for="item in navItems"
       :key="item.id"
       :href="`#${item.id}`"
-      class="transition-colors"
+      class="group relative transition-colors"
       :class="variant === 'desktop'
         ? [
-            'rounded-full px-3 py-1.5 text-sm font-medium',
-            activeSection === item.id
-              ? 'bg-dokio-50 text-dokio-700'
-              : 'text-[var(--ink-muted)] hover:bg-dokio-50/70 hover:text-[var(--ink)]'
-          ]
+          'py-1 text-sm',
+          activeSection === item.id ? 'text-ink' : 'text-ink-muted hover:text-ink'
+        ]
         : [
-            'rounded-xl px-3 py-2.5 text-base',
-            activeSection === item.id
-              ? 'bg-dokio-50 text-dokio-700'
-              : 'text-[var(--ink-muted)] hover:bg-dokio-50/70 hover:text-[var(--ink)]'
-          ]"
+          'flex items-center justify-between border-b border-line py-4 text-lg font-medium',
+          activeSection === item.id ? 'text-ink' : 'text-ink-muted'
+        ]"
       @click.prevent="goToSection(item.id)"
     >
       {{ item.label }}
+
+      <span
+        v-if="variant === 'desktop'"
+        class="absolute inset-x-0 -bottom-0.5 h-px origin-left bg-dokio-700 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] rtl:origin-right"
+        :class="activeSection === item.id ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'"
+        aria-hidden="true"
+      />
+
+      <UiIcon
+        v-else
+        name="i-lucide-arrow-up-right"
+        class="size-4 text-ink-soft rtl:-scale-x-100"
+      />
     </a>
   </nav>
 </template>

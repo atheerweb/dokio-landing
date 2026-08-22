@@ -43,15 +43,6 @@ export default defineNuxtConfig({
     '/robots.txt': { prerender: true }
   },
 
-  scripts: {
-    registry: {
-      googleAnalytics: {
-        id: 'G-KBZGLMKZXW',
-        trigger: 'onNuxtReady'
-      }
-    }
-  },
-
   compatibilityDate: '2026-06-30',
 
   eslint: {
@@ -65,7 +56,9 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      { name: 'Rubik', provider: 'google', weights: [400, 500, 600, 700], subsets: ['latin', 'arabic'], global: true }
+      { name: 'Geist', provider: 'google', weights: [400, 500, 600, 700], subsets: ['latin'], global: true },
+      { name: 'Geist Mono', provider: 'google', weights: [400, 500], subsets: ['latin'], global: true },
+      { name: 'Rubik', provider: 'google', weights: [400, 500, 600, 700], subsets: ['arabic', 'latin'], global: true }
     ]
   },
 
@@ -90,6 +83,15 @@ export default defineNuxtConfig({
       name: 'Dokio',
       url: 'https://dokio.shop',
       logo: '/logo.png'
+    }
+  },
+
+  scripts: {
+    registry: {
+      googleAnalytics: {
+        id: 'G-KBZGLMKZXW',
+        trigger: 'onNuxtReady'
+      }
     }
   }
 })

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 /**
- * Home link with mark + brand name — header chrome and footer band.
+ * Home link with mark + wordmark — header chrome and footer band.
  */
 withDefaults(defineProps<{
   size?: 'sm' | 'md'
+  tone?: 'brand' | 'inverse'
 }>(), {
-  size: 'md'
+  size: 'md',
+  tone: 'brand'
 })
 
 const { t } = useI18n()
@@ -15,18 +17,18 @@ const localePath = useLocalePath()
 <template>
   <NuxtLink
     :to="localePath('/')"
-    class="flex min-w-0 items-center"
-    :class="size === 'sm' ? 'gap-2' : 'gap-2.5'"
+    class="flex min-w-0 items-center gap-2.5"
   >
     <AppLogo
-      tone="inverse"
-      :class="size === 'sm'
-        ? 'size-8 rounded-lg bg-dokio-700 p-1'
-        : 'size-12 rounded-lg bg-dokio-700 p-1'"
+      :tone="tone"
+      :class="size === 'sm' ? 'size-6' : 'size-8'"
     />
     <span
-      class="font-semibold tracking-tight text-[var(--ink)]"
-      :class="size === 'sm' ? 'text-base' : 'text-2xl'"
+      class="font-semibold tracking-tight"
+      :class="[
+        size === 'sm' ? 'text-[1.0625rem]' : 'text-xl',
+        tone === 'inverse' ? 'text-white' : 'text-ink'
+      ]"
     >
       {{ t('brand') }}
     </span>

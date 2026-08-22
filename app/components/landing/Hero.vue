@@ -1,87 +1,91 @@
 <script setup lang="ts">
+/**
+ * The opening is the app's environment at poster scale: soft blue air, the
+ * argument set against it, then the product rising out of the atmosphere on a
+ * white surface that runs wider than the text column.
+ *
+ * Depth is layered the way the dashboard layers it — air, surface, product UI,
+ * floating card — so the page reads as the world around the application.
+ */
 const { t } = useI18n()
+const { goToSection } = useNav()
 </script>
 
 <template>
-  <section class="relative px-4 pt-14 pb-20 sm:pt-20 sm:pb-28">
-    <div class="mx-auto flex max-w-6xl flex-col items-center gap-14 lg:flex-row lg:gap-16">
-      <div class="w-full text-center lg:w-auto lg:flex-1 lg:text-start">
-        <p class="glass-chip rise inline-flex items-center gap-2 rounded-full py-1 pe-3 ps-1.5 text-xs font-medium text-dokio-700">
-          <AppLogo class="size-5" />
+  <section class="relative overflow-x-clip pt-12 pb-16 sm:pt-16 lg:pt-20 lg:pb-24">
+    <div class="wrap">
+      <div class="max-w-2xl">
+        <span
+          class="rise chip"
+          style="--rise-delay: 0ms"
+        >
+          <span class="live-dot size-1.5 rounded-full bg-dokio-600" />
           {{ t('hero.eyebrow') }}
-        </p>
+        </span>
 
         <h1
-          class="rise mt-6 text-4xl font-semibold tracking-tight text-[var(--ink)] sm:text-5xl lg:text-6xl lg:leading-[1.1]"
-          style="--rise-delay: 90ms"
+          class="rise display mt-7 text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem]"
+          style="--rise-delay: 80ms"
         >
-          <span class="block">
-            {{ t('hero.headline') }}
-          </span>
-          <span class="text-flow mt-1 block bg-clip-text pb-1 text-transparent">
-            {{ t('hero.headlineAccent') }}
-          </span>
+          {{ t('hero.line1') }}
+          <span class="block text-dokio-700">{{ t('hero.line2') }}</span>
         </h1>
 
         <p
-          class="rise mx-auto mt-5 max-w-md text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg lg:mx-0"
-          style="--rise-delay: 180ms"
+          class="rise lede mt-6 max-w-lg text-base sm:text-[1.0625rem]"
+          style="--rise-delay: 160ms"
         >
           {{ t('hero.sub') }}
         </p>
 
         <div
-          class="rise mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
-          style="--rise-delay: 270ms"
+          class="rise mt-8 flex flex-wrap items-center gap-3"
+          style="--rise-delay: 240ms"
         >
-          <SharedStartButton attention />
+          <SharedStartButton
+            size="lg"
+            arrow
+          />
 
-          <UiButton
-            :label="t('hero.secondary')"
-            to="#features"
-            trailing-icon="i-lucide-chevron-down"
-            size="xl"
-            color="neutral"
-            variant="ghost"
-            class="rounded-full px-5 font-medium text-[var(--ink-muted)] hover:bg-dokio-50 hover:text-[var(--ink)]"
+          <SharedButton
+            :label="t('actions.explore')"
+            variant="outline"
+            size="lg"
+            @click="goToSection('journey')"
           />
         </div>
+
+        <p
+          class="rise mt-5 text-[0.8125rem] text-ink-soft"
+          style="--rise-delay: 300ms"
+        >
+          {{ t('hero.note') }}
+        </p>
       </div>
+    </div>
 
+    <!-- The product surface runs past the text column on both sides. -->
+    <div class="wrap mt-14 sm:mt-16 lg:mt-20">
       <div
-        class="rise relative w-full lg:w-auto lg:flex-[1.1]"
-        style="--rise-delay: 360ms"
+        class="rise relative lg:-mx-6"
+        style="--rise-delay: 420ms"
       >
-        <span
-          class="orb-aurora"
-          aria-hidden="true"
-        />
+        <LandingStorefront />
 
-        <span
-          class="orb orb-hero"
-          aria-hidden="true"
-        />
+        <LandingOrderToast class="absolute -bottom-8 start-3 z-10 sm:-bottom-10 sm:start-8 lg:-start-6" />
 
         <div
-          class="float-badge glass-chip absolute -top-3 z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-dokio-700 shadow-sm end-2 sm:end-6 lg:-end-2"
-          style="--badge-delay: 0.4s"
+          class="rise panel absolute -top-6 end-3 z-10 hidden px-4 py-3 sm:block lg:-end-6"
+          style="--rise-delay: 1250ms"
+          aria-hidden="true"
         >
-          <span class="size-1.5 rounded-full bg-emerald-500" />
-          {{ t('hero.badgeOrder') }}
+          <p class="text-[0.625rem] font-medium text-ink-soft">
+            {{ t('hero.metric') }}
+          </p>
+          <p class="num mt-1 text-lg font-semibold text-ink">
+            4,820 <span class="text-[0.6875rem] font-normal text-ink-soft">{{ t('demo.currency') }}</span>
+          </p>
         </div>
-
-        <div
-          class="float-badge float-badge-b glass-chip absolute bottom-6 z-10 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-emerald-700 shadow-sm start-1 sm:start-4 lg:-start-3"
-          style="--badge-delay: 1.1s"
-        >
-          <UiIcon
-            name="i-lucide-trending-up"
-            class="size-3.5"
-          />
-          {{ t('hero.badgeRevenue') }}
-        </div>
-
-        <LandingDashboardMockup class="float mockup-tilt relative z-[1] block" />
       </div>
     </div>
   </section>

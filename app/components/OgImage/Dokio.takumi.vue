@@ -1,76 +1,72 @@
 <script setup lang="ts">
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   title?: string
   description?: string
   brand?: string
   dir?: 'ltr' | 'rtl'
 }>(), {
-  title: 'Dokio — Build your online store in Egypt',
-  description: 'Build your online store in Egypt, easily with Dokio. Manage products, orders, and payments in one place.',
+  title: 'Dokio — Start selling online in Egypt',
+  description: 'The e-commerce platform for Egyptian merchants. Launch a branded store, manage products and orders, and get paid in EGP.',
   brand: 'Dokio',
   dir: 'ltr'
 })
+
+const fontFamily = computed(() => props.dir === 'rtl' ? 'Rubik' : 'Geist')
 </script>
 
 <template>
   <div
     class="h-full w-full flex flex-col justify-between"
     :style="{
-      backgroundColor: '#f0f4f9',
-      color: '#0f1b33',
+      backgroundColor: '#eff4fc',
+      color: '#0c1424',
       direction: dir,
-      fontFamily: 'Rubik',
+      fontFamily,
       padding: '64px'
     }"
   >
     <div class="flex items-center">
       <img
         src="/logo.png"
-        width="64"
-        height="64"
-        :style="{
-          borderRadius: '18px',
-          marginInlineEnd: '16px'
-        }"
+        width="56"
+        height="56"
+        :style="{ borderRadius: '14px', marginInlineEnd: '16px' }"
       >
-      <span :style="{ fontSize: '28px', fontWeight: 600, color: '#0136a7' }">
+      <span :style="{ fontSize: '28px', fontWeight: 600, color: '#0c1424' }">
         {{ brand }}
       </span>
     </div>
 
     <div class="flex flex-col">
+      <div :style="{ width: '64px', height: '2px', backgroundColor: '#0136a7', marginBottom: '32px' }" />
+
       <h1
         :style="{
-          fontSize: '52px',
+          fontSize: '56px',
           fontWeight: 600,
           lineHeight: 1.15,
+          letterSpacing: dir === 'rtl' ? '0' : '-0.022em',
           margin: 0,
-          color: '#0f1b33'
+          color: '#0c1424'
         }"
       >
         {{ title }}
       </h1>
+
       <p
         :style="{
           fontSize: '26px',
-          lineHeight: 1.4,
-          color: '#5b6b86',
+          lineHeight: 1.45,
+          color: '#4b5670',
           marginTop: '20px',
-          maxWidth: '920px'
+          maxWidth: '900px'
         }"
       >
         {{ description }}
       </p>
     </div>
 
-    <p
-      :style="{
-        fontSize: '24px',
-        fontWeight: 500,
-        color: '#0136a7',
-        margin: 0
-      }"
-    >
+    <p :style="{ fontSize: '22px', fontWeight: 500, color: '#0136a7', margin: 0 }">
       dokio.shop
     </p>
   </div>

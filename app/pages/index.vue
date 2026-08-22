@@ -1,10 +1,10 @@
 <template>
   <div>
     <LandingHero />
-    <LandingFeatures />
-    <LandingShowcase />
-    <LandingHow />
-    <LandingAudience />
+    <LandingBand />
+    <LandingJourney />
+    <LandingPlatform />
+    <LandingEgypt />
     <LandingCta />
   </div>
 </template>

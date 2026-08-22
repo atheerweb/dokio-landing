@@ -1,148 +1,228 @@
 {
   "brand": "Dokio",
   "seo": {
-    "title": "Dokio — Build your online store in Egypt",
-    "description": "Build your online store in Egypt, easily with Dokio. Manage products, orders, and payments in one place."
+    "title": "Dokio — Start selling online in Egypt",
+    "description": "Dokio is the e-commerce platform for Egyptian merchants. Launch a branded online store, manage products and orders, and get paid in EGP by card, bank transfer, or cash on delivery."
   },
   "nav": {
-    "features": "Features",
-    "showcase": "Platform",
-    "how": "How it works",
-    "audience": "Who it’s for",
-    "start": "Start",
+    "journey": "How it works",
+    "platform": "Platform",
+    "egypt": "For Egypt",
     "language": "Choose language",
-    "menu": "Menu"
+    "skip": "Skip to content"
+  },
+  "actions": {
+    "start": "Start selling",
+    "create": "Create your store",
+    "explore": "Explore Dokio",
+    "login": "Log in"
   },
   "hero": {
-    "eyebrow": "An Egyptian e-commerce platform",
-    "headline": "Build your online store in Egypt,",
-    "headlineAccent": "easily",
-    "sub": "An e-commerce platform for Egyptian merchants — from product to order and payment, in one dashboard.",
-    "secondary": "See the features",
-    "badgeOrder": "New order",
-    "badgeRevenue": "+EGP 2,400"
+    "eyebrow": "Commerce platform — Egypt",
+    "line1": "Start selling online.",
+    "line2": "The simple way.",
+    "sub": "Dokio gives you a complete online store — storefront, products, orders, and payments in EGP. No code, no developer, no waiting.",
+    "note": "Arabic-first dashboard. Payments in Egyptian pounds.",
+    "metric": "Sales today"
   },
-  "features": {
-    "eyebrow": "Features",
-    "title": "Everything you need to run your store",
-    "description": "Clear tools for your storefront, catalog, orders, and payments — built for the Egyptian market.",
-    "store": {
-      "title": "Store",
-      "description": "Launch a branded storefront in minutes, ready to welcome customers."
-    },
-    "products": {
-      "title": "Products",
-      "description": "Add products and manage prices, stock, and photos from one place."
-    },
-    "orders": {
-      "title": "Orders",
-      "description": "Track every order from confirmation to delivery — without spreadsheet chaos."
-    },
-    "payments": {
-      "title": "Payments",
-      "description": "Get paid in EGP via cards, transfers, and cash on delivery."
-    }
+  "band": {
+    "arabic": "Arabic-first, right to left",
+    "egp": "Payments in Egyptian pounds",
+    "cod": "Cash on delivery",
+    "domain": "Your own domain",
+    "shipping": "Shipping companies",
+    "themes": "Themes you control",
+    "mobile": "Run it from your phone",
+    "bilingual": "Arabic and English storefront"
   },
-  "showcase": {
-    "eyebrow": "Platform",
-    "title": "Your whole store in one dashboard",
-    "description": "A clear interface that surfaces what matters: revenue, orders, and stock at a glance.",
-    "overview": {
-      "title": "The full picture",
-      "description": "Revenue, orders, and visitors up front — no complicated reports."
-    },
-    "control": {
-      "title": "Full control",
-      "description": "Update prices, stock, and order status in a few steps."
-    },
-    "mobile": {
-      "title": "From any device",
-      "description": "Run your store from mobile or desktop, just as easily."
-    }
-  },
-  "how": {
+  "journey": {
     "eyebrow": "How it works",
-    "title": "Start selling in three steps",
-    "description": "From sign-up to your first order — a clear path with no technical overhead.",
-    "account": {
-      "title": "Create your account",
-      "description": "Sign up and open your merchant dashboard in minutes."
+    "title": "From an idea to a business you run.",
+    "description": "Five steps on one platform. Nothing to stitch together, nothing to hand off.",
+    "idea": {
+      "label": "Your idea",
+      "title": "It starts with something you want to sell.",
+      "description": "Give your store a name, drop in your logo, pick your colors. Dokio turns that into a real brand — not a template with your text in it.",
+      "caption": "Store setup"
     },
-    "catalog": {
-      "title": "Add your products",
-      "description": "Upload photos and set prices and inventory."
+    "build": {
+      "label": "Build your catalog",
+      "title": "Add what you sell, the way you sell it.",
+      "description": "Photos, prices, stock, and variants like size and color. Publish when a product is ready, keep the rest as drafts.",
+      "caption": "Products"
+    },
+    "brand": {
+      "label": "Make it yours",
+      "title": "A store that looks like you, on your own domain.",
+      "description": "Choose a theme, adjust it to your brand, and point your own domain at it. Your customers never see anyone else's name.",
+      "caption": "Theme and domain"
     },
     "sell": {
-      "title": "Start selling",
-      "description": "Publish your store and start receiving orders."
+      "label": "Start selling",
+      "title": "A checkout your customers already understand.",
+      "description": "Card, bank transfer, or cash on delivery — in Egyptian pounds. Add a discount code when you want to run an offer.",
+      "caption": "Checkout"
+    },
+    "grow": {
+      "label": "Run and grow",
+      "title": "Every order, from confirmed to delivered.",
+      "description": "Track orders through each stage, hand them to your shipping company, and watch what the numbers are telling you.",
+      "caption": "Orders and analytics"
     }
   },
-  "audience": {
-    "eyebrow": "Who it’s for",
-    "title": "Built to grow with you",
-    "description": "Whether you are just starting or scaling a brand — Dokio matches your stage.",
-    "merchants": {
-      "title": "Merchants",
-      "description": "Launch your store without a tech team or a complicated setup."
+  "platform": {
+    "eyebrow": "Platform",
+    "title": "One dashboard for the whole business.",
+    "description": "Revenue, orders, stock, and traffic in one place — in Arabic, on any screen.",
+    "overview": {
+      "title": "The full picture",
+      "description": "Revenue, orders, and visitors up front. No reports to build, no exports to open."
     },
-    "brands": {
-      "title": "Brands",
-      "description": "Offer a polished buying experience that matches your name."
+    "control": {
+      "title": "Change anything, fast",
+      "description": "Update a price, adjust stock, or move an order forward in a couple of taps."
     },
-    "growing": {
-      "title": "Growing shops",
-      "description": "Scale sales as orders increase — without losing control."
+    "insight": {
+      "title": "Know what sells",
+      "description": "See which products move and when your customers actually buy."
+    },
+    "mobile": {
+      "eyebrow": "On the move",
+      "title": "Your store fits in your pocket.",
+      "description": "The dashboard is built for phones too. Confirm an order while you are out, update a price from the car."
+    }
+  },
+  "egypt": {
+    "eyebrow": "For Egypt",
+    "title": "Global-quality infrastructure, designed for Egyptian commerce.",
+    "description": "Most platforms treat Egypt as a locale setting. Dokio was built here, for the way business actually works here.",
+    "arabic": {
+      "title": "Arabic is not a translation",
+      "description": "Your dashboard and your storefront are right-to-left from the ground up, with English there whenever you need it."
+    },
+    "money": {
+      "title": "Money the way your customers pay",
+      "description": "Prices in Egyptian pounds. Card, bank transfer, and cash on delivery — the ways people here actually check out."
+    },
+    "logistics": {
+      "title": "Delivery that reaches the door",
+      "description": "Connect the shipping companies you already work with and hand off an order without retyping a single address."
     }
   },
   "cta": {
-    "titleLead": "Ready to make your next move",
-    "titleAccent": "your best move",
-    "title": "Ready to launch your store?",
-    "description": "Start now and run your store from the Dokio dashboard.",
-    "trusts": {
-      "setup": "No technical experience needed",
-      "minutes": "You start in minutes"
-    },
-    "button": "Start",
-    "note": "No technical experience needed — you start in minutes."
+    "eyebrow": "Get started",
+    "title": "Your store. Your brand.",
+    "titleAccent": "Your way.",
+    "description": "Create your Dokio store and start taking orders.",
+    "note": "No technical experience needed."
   },
-  "mockup": {
-    "dashboard": "Merchant dashboard",
-    "search": "Search orders or products",
-    "revenue": "Revenue this month",
-    "orders": "Orders",
-    "visitors": "Visitors",
-    "trend": "+18% vs last month",
-    "latestOrders": "Latest orders",
+  "demo": {
     "currency": "EGP",
-    "storefront": "Your store",
+    "nav": {
+      "home": "Home",
+      "shop": "Shop",
+      "about": "About"
+    },
+    "featured": "Featured",
     "addToCart": "Add to cart",
     "inStock": "In stock",
-    "status": {
-      "confirmed": "Confirmed",
-      "processing": "Processing",
-      "delivered": "Delivered"
-    },
     "products": {
       "shirt": "Linen shirt",
       "bag": "Leather bag",
       "earbuds": "Wireless earbuds"
+    },
+    "setup": {
+      "title": "Set up your store",
+      "storeName": "Store name",
+      "storeNameValue": "Your brand",
+      "logo": "Logo",
+      "logoHint": "SVG or PNG",
+      "colors": "Brand color",
+      "live": "Live preview",
+      "continue": "Continue"
+    },
+    "catalog": {
+      "title": "Products",
+      "add": "Add product",
+      "product": "Product",
+      "price": "Price",
+      "stock": "Stock",
+      "state": "Status",
+      "published": "Published",
+      "draft": "Draft",
+      "variants": "Variants"
+    },
+    "theme": {
+      "title": "Appearance",
+      "themes": "Theme",
+      "option": "Theme",
+      "domain": "Custom domain",
+      "domainValue": "yourbrand.com",
+      "connected": "Connected",
+      "palette": "Palette"
+    },
+    "checkout": {
+      "payment": "Payment method",
+      "card": "Card",
+      "transfer": "Bank transfer",
+      "cod": "Cash on delivery",
+      "discount": "Discount code",
+      "applied": "Applied",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "total": "Total",
+      "pay": "Place order"
+    },
+    "cities": {
+      "cairo": "Cairo",
+      "alexandria": "Alexandria",
+      "mansoura": "Mansoura"
+    },
+    "orders": {
+      "title": "Orders",
+      "order": "Order",
+      "city": "Destination",
+      "total": "Total",
+      "state": "Status",
+      "carrier": "Shipping company",
+      "carrierValue": "Your carrier",
+      "handoff": "Hand off to shipping"
+    },
+    "status": {
+      "new": "New",
+      "confirmed": "Confirmed",
+      "packed": "Packed",
+      "shipped": "Shipped",
+      "delivered": "Delivered"
+    },
+    "dashboard": {
+      "search": "Search orders or products",
+      "revenue": "Revenue this month",
+      "orders": "Orders",
+      "visitors": "Visitors",
+      "trend": "vs last month",
+      "latest": "Latest orders",
+      "topProducts": "Top products",
+      "nav": {
+        "overview": "Overview",
+        "products": "Products",
+        "orders": "Orders",
+        "storefront": "Storefront",
+        "shipping": "Shipping",
+        "analytics": "Analytics",
+        "settings": "Settings"
+      }
     }
   },
   "footer": {
-    "tagline": "E-commerce platform for the Egyptian market",
-    "growth": "Taking Egyptian brands to growth",
+    "tagline": "The e-commerce platform for Egyptian merchants.",
     "explore": "Explore",
-    "socials": "Socials",
+    "socials": "Follow",
     "social": {
       "facebook": "Facebook",
       "linkedin": "LinkedIn",
       "instagram": "Instagram",
       "whatsapp": "WhatsApp"
-    },
-    "start": {
-      "title": "Get started",
-      "description": "Create your Dokio account in minutes — no technical setup."
     },
     "made": "Made in Egypt",
     "rights": "All rights reserved"

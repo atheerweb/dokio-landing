@@ -1,51 +1,21 @@
 <script setup lang="ts">
 /**
- * Atmosphere only: a warm light field, slow colour weather, one wide arch of
- * light echoing the brand dome, and specks drifting upward for growth.
+ * The air the page sits in, matched to the app shell: an icy blue field that
+ * lifts toward white behind the first viewport, with two faint cobalt washes
+ * giving depth without ever reading as a gradient.
  */
-const motes = [
-  { start: '6%', size: 8, delay: 0, duration: 26, drift: 5, peak: 0.5 },
-  { start: '18%', size: 5, delay: 6, duration: 32, drift: -3, peak: 0.4 },
-  { start: '27%', size: 11, delay: 13, duration: 29, drift: 6, peak: 0.35 },
-  { start: '38%', size: 6, delay: 3, duration: 35, drift: -4, peak: 0.45 },
-  { start: '47%', size: 9, delay: 18, duration: 27, drift: 3, peak: 0.4 },
-  { start: '58%', size: 5, delay: 9, duration: 33, drift: -5, peak: 0.5 },
-  { start: '67%', size: 12, delay: 22, duration: 30, drift: 4, peak: 0.3 },
-  { start: '76%', size: 7, delay: 15, duration: 36, drift: -3, peak: 0.45 },
-  { start: '86%', size: 6, delay: 2, duration: 28, drift: 5, peak: 0.4 },
-  { start: '94%', size: 9, delay: 11, duration: 34, drift: -4, peak: 0.35 }
-]
 </script>
 
 <template>
   <div
-    class="pointer-events-none fixed inset-0 overflow-hidden"
+    class="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     aria-hidden="true"
   >
-    <div class="bg-field absolute inset-0" />
-    <div class="bg-aurora absolute inset-0" />
-    <div class="bg-dome" />
-    <span class="orb orb-a" />
-    <span class="orb orb-b" />
-    <span class="orb orb-c" />
-    <span class="orb orb-highlight" />
+    <div class="absolute inset-0 bg-[linear-gradient(180deg,#f6f9fe_0%,#eff4fc_38%,#e8effa_100%)]" />
 
-    <span
-      v-for="(mote, index) in motes"
-      :key="index"
-      class="mote"
-      :style="{
-        'inset-inline-start': mote.start,
-        'bottom': '-4%',
-        'width': `${mote.size}px`,
-        'height': `${mote.size}px`,
-        '--mote-delay': `-${mote.delay}s`,
-        '--mote-duration': `${mote.duration}s`,
-        '--mote-x': `${mote.drift}vw`,
-        '--mote-peak': mote.peak
-      }"
-    />
-
-    <div class="bg-grain absolute inset-0" />
+    <!-- Brand light entering from the top, the way the dashboard header lifts. -->
+    <div class="absolute inset-x-0 top-0 h-[52rem] bg-[radial-gradient(70rem_32rem_at_50%_-14rem,rgb(255_255_255_/_0.95),transparent_70%)]" />
+    <div class="absolute inset-x-0 top-0 h-[46rem] bg-[radial-gradient(52rem_24rem_at_18%_-2rem,rgb(1_54_167_/_0.07),transparent_72%)]" />
+    <div class="absolute inset-x-0 top-0 h-[46rem] bg-[radial-gradient(46rem_22rem_at_86%_6rem,rgb(46_98_209_/_0.06),transparent_70%)]" />
   </div>
 </template>

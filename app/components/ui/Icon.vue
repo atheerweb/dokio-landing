@@ -2,8 +2,14 @@
 /**
  * UI adapter — swap the underlying component when changing UI packages.
  */
+defineProps<{
+  name: string
+}>()
 </script>
 
 <template>
-  <UIcon v-bind="$attrs" />
+  <UIcon
+    :name="name"
+    v-bind="$attrs"
+  />
 </template>

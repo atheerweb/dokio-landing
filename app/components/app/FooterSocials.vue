@@ -1,36 +1,31 @@
 <script setup lang="ts">
 /**
- * Socials column — external profile links with external-link affordance.
+ * Socials column — external profile links with an external-link affordance.
  */
 import { SOCIAL_LINKS } from '~/utils/social'
 
-const { t, localeProperties } = useI18n()
-
-const externalIcon = computed(() =>
-  localeProperties.value.dir === 'rtl'
-    ? 'i-lucide-arrow-up-left'
-    : 'i-lucide-arrow-up-right'
-)
+const { t } = useI18n()
 </script>
 
 <template>
   <div>
-    <p class="text-sm font-semibold text-[var(--ink)]">
+    <p class="eyebrow text-ink-soft">
       {{ t('footer.socials') }}
     </p>
-    <nav class="mt-4 flex flex-col gap-2.5 text-sm">
+
+    <nav class="mt-5 flex flex-col gap-3 text-sm">
       <a
         v-for="link in SOCIAL_LINKS"
         :key="link.key"
         :href="link.href"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1 text-[var(--ink-muted)] transition-colors hover:text-dokio-700"
+        class="group inline-flex w-fit items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
       >
         {{ t(`footer.social.${link.key}`) }}
         <UiIcon
-          :name="externalIcon"
-          class="size-3.5 shrink-0"
+          name="i-lucide-arrow-up-right"
+          class="size-3.5 shrink-0 text-ink-soft transition-transform duration-300 group-hover:-translate-y-0.5 rtl:-scale-x-100"
         />
       </a>
     </nav>

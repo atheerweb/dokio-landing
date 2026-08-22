@@ -10,10 +10,11 @@ useSectionSpy()
   <UiHeader
     v-model:open="menuOpen"
     :title="t('brand')"
+    mode="drawer"
     :ui="headerUi"
   >
     <template #left>
-      <AppBrandLink />
+      <AppBrandLink size="sm" />
     </template>
 
     <AppHeaderNav variant="desktop" />

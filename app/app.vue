@@ -13,10 +13,11 @@ useHead({
     dir: htmlDir
   },
   meta: [
-    { name: 'viewport', content: 'width=device-width, initial-scale=1' }
+    { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+    { name: 'theme-color', content: '#eff4fc' }
   ],
   noscript: [
-    { innerHTML: '<style>.reveal{opacity:1;transform:none}</style>' }
+    { innerHTML: '<style>.reveal,.reveal-scale,.journey-panel{opacity:1;transform:none}</style>' }
   ]
 })
 
@@ -25,6 +26,7 @@ useSeoMeta({
   description: () => t('seo.description'),
   ogTitle: () => t('seo.title'),
   ogDescription: () => t('seo.description'),
+  ogLocale: () => locale.value === 'ar' ? 'ar_EG' : 'en_US',
   twitterCard: 'summary_large_image'
 })
 
@@ -52,13 +54,23 @@ useSchemaOrg([
 <template>
   <UiApp :dir="htmlDir">
     <div
-      class="relative min-h-dvh overflow-x-clip text-[var(--ink)]"
+      class="relative min-h-dvh overflow-x-clip bg-canvas text-ink"
       :dir="htmlDir"
     >
+      <a
+        href="#main"
+        class="btn btn-primary sr-only h-10 px-4 text-sm focus:not-sr-only focus:absolute focus:top-3 focus:start-3 focus:z-100"
+      >
+        {{ t('nav.skip') }}
+      </a>
+
       <AppBackground />
       <AppHeader />
 
-      <UiMain class="relative z-10">
+      <UiMain
+        id="main"
+        class="relative z-10"
+      >
         <NuxtPage />
       </UiMain>
 
