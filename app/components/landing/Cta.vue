@@ -30,7 +30,7 @@ const { t } = useI18n()
             {{ t('cta.eyebrow') }}
           </span>
 
-          <h2 class="display mt-7 text-[2.25rem] text-white/65! sm:text-[3rem] lg:text-[3.5rem]">
+          <h2 class="display mt-7 text-[2.25rem] text-white/75! sm:text-[3rem] lg:text-[3.5rem]">
             {{ t('cta.title') }}
             <span class="block text-white">{{ t('cta.titleAccent') }}</span>
           </h2>

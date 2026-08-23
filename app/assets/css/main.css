@@ -48,7 +48,14 @@
 :root {
   --page: #eff4fc;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --marquee-dir: -1;
+
+  /*
+    The track holds two identical copies and shifts by exactly one. LTR anchors
+    the track's left edge, so it must travel left; RTL anchors the right edge,
+    so it must travel right. Getting this backwards runs the track off its own
+    content and the ticker goes blank for half the cycle.
+  */
+  --marquee-dir: 1;
 
   /* Large blur, low opacity, blue-grey — lift without a visible edge. */
   --shadow-panel:
@@ -72,7 +79,7 @@
 }
 
 [dir="rtl"] {
-  --marquee-dir: 1;
+  --marquee-dir: -1;
 }
 
 html,
