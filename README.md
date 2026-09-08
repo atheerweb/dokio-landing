@@ -1,64 +1,57 @@
-# Nuxt Starter Template
+# Dokio landing site
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+Bilingual marketing site for Dokio, an Egyptian merchant commerce platform. Built with Nuxt 4, Vue, Nuxt UI 4 and Tailwind 4, with localized SEO, Takumi OG images, product demonstrations and scroll-triggered motion. It links to the merchant dashboard; it does not authenticate users or call the commerce API.
 
-Use this template to get started with [Nuxt UI](https://ui.nuxt.com) quickly.
+## Run locally
 
-- [Live demo](https://starter-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+Use declared `pnpm@11.20.0` and preserve `pnpm-lock.yaml`. CI selects Node 22; check package-manager/dependency engine requirements. No `.env` is currently required.
 
-<a href="https://starter-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-    <img alt="Nuxt Starter Template" src="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png" width="830" height="466">
-  </picture>
-</a>
-
-> The starter template for Vue is on https://github.com/nuxt-ui-templates/starter-vue.
-
-## Quick Start
-
-```bash [Terminal]
-npm create nuxt@latest -- -t ui
-```
-
-## Deploy your own
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=starter&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fstarter&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fstarter-dark.png&demo-url=https%3A%2F%2Fstarter-template.nuxt.dev%2F&demo-title=Nuxt%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Nuxt%20UI.)
-
-## Setup
-
-Make sure to install the dependencies:
-
-```bash
+```sh
 pnpm install
+pnpm exec nuxt prepare
+pnpm dev --port 3002
 ```
 
-## Development Server
+Port 3002 avoids the sibling dashboard's usual 3000. Standalone `pnpm dev` uses Nuxt's default port. Visit `/` for Arabic RTL and `/en` for English LTR. Browser language detection is disabled; the site is intentionally light-themed.
 
-Start the development server on `http://localhost:3000`:
+Postinstall is a Linux esbuild permission workaround, not Nuxt prepare. Windows may need a compatible shell for `chmod ... || true`; address the hook rather than disabling all dependency scripts.
 
-```bash
-pnpm dev
-```
+## Where to change things
 
-## Production
+| Source | Responsibility |
+| --- | --- |
+| `app/pages/index.vue` | Section order: Hero, Band, Journey, Platform, Egypt, CTA |
+| `app/components/landing/` | Sections and illustrative dashboard/store/checkout panels |
+| `app/components/app/` | Header/footer, logo, background and language navigation |
+| `app/components/shared/` | Shared CTA/presentation primitives |
+| `app/components/ui/` | Nuxt UI adapters; only layer allowed vendor `U*` tags |
+| `i18n/locales/ar.json`, `en.json` | Marketing and SEO copy |
+| `app/assets/css/main.css` | Tokens, typography, responsive styling and motion |
+| `app/composables/`, `app/plugins/reveal.ts` | Navigation observers, counters and reveal motion |
+| `app/utils/vendor.ts` | Merchant CTA destination (`VENDOR_URL`) |
+| `app/utils/social.ts` | Social profiles |
+| `app/app.vue`, `nuxt.config.ts` | Metadata, organization/software schema, locale/site config |
+| `app/components/OgImage/Dokio.takumi.vue` | Share-image template |
 
-Build the application for production:
+Product screens, counts and animations are marketing demonstrations, not live telemetry. Confirm product claims before expanding copy; do not infer implemented payment/shipping/analytics capabilities from panels.
 
-```bash
+## Origins, SEO and integrations
+
+Site origin `https://dokio.shop` is hardcoded in site/i18n/schema config and app schema data. CTAs use `https://vendor.dokio.shop/` through `VENDOR_URL`, including locally. Change the centralized helper deliberately when changing destinations.
+
+SSR is enabled; route rules prerender `/`, `/en`, `/sitemap.xml` and `/robots.txt`. OG generation uses Takumi with Arabic/Latin font subsets. Google Analytics is configured to load on Nuxt ready; review collection behavior when changing tracking. Font/OG builds may need downloads or cached assets in an offline environment.
+
+## Checks and production output
+
+```sh
+pnpm lint
+pnpm typecheck
 pnpm build
-```
-
-Locally preview production build:
-
-```bash
 pnpm preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+CI runs lint/typecheck on push using Node 22, without build/browser tests. No automated behavior suite, deployment manifest or `generate` script exists. Validate the build against the intended host.
 
-## Renovate integration
+Check both languages, mobile/desktop, CTA/social links, section navigation, keyboard access and reduced motion. Preserve the no-JavaScript reveal visibility fallback in `app.vue`. For SEO changes inspect rendered titles/descriptions, canonical/hreflang, sitemap/robots and OG images in both languages.
 
-Install [Renovate GitHub app](https://github.com/apps/renovate/installations/select_target) on your repository and you are good to go.
+Read [AGENTS.md](AGENTS.md) and `.cursor/rules/` for conventions. Parent [development](../DEVELOPMENT.md) and [testing](../TESTING.md) guides are available when sibling applications are checked out together.
