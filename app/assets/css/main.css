@@ -1,5 +1,12 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+@font-face {
+  font-family: "DGMataryah";
+  src: url("/fonts/DGMataryah-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
 /*
   Dokio design language — extracted from the product itself.
@@ -11,7 +18,7 @@
   blue spent sparingly so it stays valuable.
 */
 @theme static {
-  --font-sans: "Geist", "Rubik", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Cairo", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Brand identity — unchanged core, retuned mid-tones for wider usable range. */
@@ -91,14 +98,26 @@ body,
 }
 
 body {
+	font-family: "Cairo", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "cv11", "ss01";
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.display,
+.display-sm {
+  font-family: "DGMataryah", "Cairo", sans-serif;
+}
+
 /* Arabic sets first on RTL pages so Latin fragments inside Arabic stay consistent. */
 [dir="rtl"] body {
-  font-family: "Rubik", "Geist", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Cairo", sans-serif;
   line-height: 1.75;
 }
 

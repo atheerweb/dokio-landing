@@ -18,7 +18,7 @@ export default defineNuxtConfig({
         class: 'light'
       },
       link: [
-        { rel: 'icon', type: 'image/png', href: '/favicon.png' }
+        { rel: 'icon', type: 'image/svg+xml', href: '/dokio-logo.svg' }
       ]
     }
   },
@@ -58,6 +58,7 @@ export default defineNuxtConfig({
     families: [
       { name: 'Geist', provider: 'google', weights: [400, 500, 600, 700], subsets: ['latin'], global: true },
       { name: 'Geist Mono', provider: 'google', weights: [400, 500], subsets: ['latin'], global: true },
+      { name: 'Cairo', provider: 'google', weights: [400, 500, 600, 700], subsets: ['arabic', 'latin'], global: true },
       { name: 'Rubik', provider: 'google', weights: [400, 500, 600, 700], subsets: ['arabic', 'latin'], global: true }
     ]
   },
@@ -82,7 +83,7 @@ export default defineNuxtConfig({
       type: 'Organization',
       name: 'Dokio',
       url: 'https://dokio.shop',
-      logo: '/logo.png'
+      logo: '/dokio-logo.svg'
     }
   },
 

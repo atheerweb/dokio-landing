@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<{
   dir: 'ltr'
 })
 
-const fontFamily = computed(() => props.dir === 'rtl' ? 'Rubik' : 'Geist')
+const fontFamily = computed(() => 'Cairo')
 </script>
 
 <template>
@@ -27,7 +27,7 @@ const fontFamily = computed(() => props.dir === 'rtl' ? 'Rubik' : 'Geist')
   >
     <div class="flex items-center">
       <img
-        src="/logo.png"
+        :src="'/dokio-logo.svg'"
         width="56"
         height="56"
         :style="{ borderRadius: '14px', marginInlineEnd: '16px' }"
@@ -42,6 +42,7 @@ const fontFamily = computed(() => props.dir === 'rtl' ? 'Rubik' : 'Geist')
 
       <h1
         :style="{
+          fontFamily: 'DGMataryah, Cairo, sans-serif',
           fontSize: '56px',
           fontWeight: 600,
           lineHeight: 1.15,
